@@ -8,10 +8,16 @@
 <title>Damas Pro</title>
 <style>
 *{box-sizing:border-box}
- *{
+*{
   -webkit-user-select:none !important;
   user-select:none !important;
   -webkit-touch-callout:none !important;
+  -webkit-tap-highlight-color:transparent;
+}
+html, body{
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  overflow-x: hidden;
 }
 body{
  margin:0;min-height:100vh;
@@ -31,7 +37,9 @@ button.secundario{background:#25221c;color:#e6bd69;border:1px solid #8d6c36}
 input{
  width:245px;padding:14px;border-radius:8px;border:1px solid #8d6c36;
  background:#211e18;color:white;text-align:center;font-size:18px;
- text-transform:uppercase
+ text-transform:uppercase;
+ -webkit-user-select:text !important;
+ user-select:text !important;
 }
 #onlineMenu{display:none;flex-direction:column;align-items:center;gap:12px;margin:30px auto}
 #mensagem{color:#e6bd69;max-width:90%;font-size:14px}
@@ -71,7 +79,7 @@ input{
 </head>
 <body>
 
-<h1 id="titulo">DAMAS</h1>
+<h1 id="titulo">DAMAS PRO</h1>
 <div class="subtitulo" id="subtitulo">ESTRATÉGIA • DESAFIO • VITÓRIA</div>
 
 <div id="menu">
@@ -167,7 +175,7 @@ window.voltarMenu=()=>{
  $("areaJogo").style.display="none";
  $("onlineMenu").style.display="none";
  $("menu").style.display="flex";
- $("titulo").textContent="DAMAS";
+ $("titulo").textContent="DAMAS PRO";
  $("subtitulo").textContent="ESTRATÉGIA • DESAFIO • VITÓRIA";
 };
 
@@ -324,95 +332,6 @@ function allCaptures(){
 }
 
 function legalMoves(r,c){
- const forced=allCaptures();
- if(forced.length){
-  const piece=forced.find(x=>x.r===r&&x.c===c);
-  return piece?piece.moves:[];
- }
- return simpleMoves(r,c);
-}
-
-function draw(){
- const area=$("tabuleiro");area.innerHTML="";
- $("status").textContent=gameOver?"Partida encerrada!":
- chain?"Continue capturando!":
- "Vez das "+(player==="vermelha"?"vermelhas":"pretas")+
- (online?" — você: "+mySide:"");
-
- for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-  const cell=document.createElement("div");
-  cell.className="casa "+((r+c)%2?"escura":"clara");
-  if(options.some(m=>m.r===r&&m.c===c))cell.classList.add("destino");
-  const p=board[r][c];
-  if(p){
-   const piece=document.createElement("div");
-   piece.className="peca "+p.side;
-   if(p.king)piece.textContent="♛";
-   if(selected&&selected.r===r&&selected.c===c)piece.classList.add("selecionada");
-   cell.appendChild(piece);
-  }
-  cell.onclick=()=>clickCell(r,c);
-  area.appendChild(cell);
- }
-}
-
-function clickCell(r,c){
- if(gameOver)return;
- if(online&&player!==mySide)return;
- const p=board[r][c];
- if(selected&&options.some(m=>m.r===r&&m.c===c)){
-  movePiece(r,c);return;
- }
- if(p?.side===player&&!chain){
-  selected={r,c};options=legalMoves(r,c);
- }else if(!chain){selected=null;options=[];}
- draw();
-}
-
-async function movePiece(r,c){
- const from=selected,piece=board[from.r][from.c];
- const move=options.find(m=>m.r===r&&m.c===c);
- if(!move)return;
- board[r][c]=piece;board[from.r][from.c]=null;
- if(move.cap)board[move.cap.r][move.cap.c]=null;
- if(!piece.king&&(r===0||r===7))piece.king=true;
- selected={r,c};
- const next=captures(r,c);
- if(move.cap&&next.length){chain=true;options=next;}
- else{
-  chain=false;selected=null;options=[];
-  player=player==="vermelha"?"preta":"vermelha";
- }
- if(!hasPieces(player))gameOver=true;
- draw();
- await salvarSala();
- if(gameOver){
-  $("status").textContent="🏆 "+(player==="vermelha"?"Pretas":"Vermelhas")+" venceram!";
- }
-}
-
-function hasPieces(side){
- return board.some(row=>row.some(p=>p?.side===side));
-}
-
-window.reiniciarPartida=async()=>{
- if(online)return;
- iniciar();
-};
-</script>
-
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("DAMAS: aplicativo preparado!"))
-      .catch(error => console.error("Erro:", error));
-  });
-}
-</script>
-</body>
-</html>
-ion legalMoves(r,c){
  const forced=allCaptures();
  if(forced.length){
   const piece=forced.find(x=>x.r===r&&x.c===c);
