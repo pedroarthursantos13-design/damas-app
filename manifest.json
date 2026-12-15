@@ -1,0 +1,20 @@
+{
+  "id": "/damas-online/",
+  "name": "Damas Online",
+  "short_name": "Damas",
+  "description": "Jogue damas com seus amigos online.",
+  "start_url": "/damas-online/",
+  "scope": "/damas-online/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#11100e",
+  "theme_color": "#11100e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
